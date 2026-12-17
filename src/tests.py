@@ -124,7 +124,7 @@ def test_ejercicio8():
 
 #test_ejercicio1()
 #test_ejercicio2()
-#test_ejercicio3()
+test_ejercicio3()
 #test_ejercicio4()
 #test_ejercicio5()
 #test_ejercicio6()

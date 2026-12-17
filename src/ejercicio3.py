@@ -1,5 +1,4 @@
-from datetime import date
-
+from datetime import date,timedelta
 
 def dias_laborables_entre(fecha_inicio: date, fecha_fin: date, festivos: list[date]) -> int:
     """
@@ -16,5 +15,14 @@ def dias_laborables_entre(fecha_inicio: date, fecha_fin: date, festivos: list[da
     Devuelve:
     int: Numero de dias laborables del intervalo.
     """
-    # TODO: Borra este comentario y la instruccion pass, e implementa la funcion
-    pass
+    if fecha_inicio > fecha_fin:
+        fecha_inicio,fecha_fin =fecha_fin,fecha_inicio
+    dias_laborables = 0
+    while fecha_inicio<=fecha_fin:
+        if not fecha_inicio in festivos:
+            if fecha_inicio.weekday()<5:
+                dias_laborables += 1
+        fecha_inicio += timedelta(days=1)
+    return dias_laborables
+
+    
